@@ -1,5 +1,3 @@
-# tests/test_cipher.py
-
 import unittest
 
 from scr.cipher import CaesarCipher
