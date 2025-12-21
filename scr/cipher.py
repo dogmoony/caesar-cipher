@@ -55,7 +55,23 @@ class CaesarCipher:
     
     # Розшифрування
     def decrypt(self, ciphertext: str) -> str:
-        # Код для дешифрування
+        self.validate_key()
+        self.validate_data(ciphertext)
 
-        return ""
+        s_en = self.shift % len(self.EN_UPPER)
+        s_ua = self.shift % len(self.UA_UPPER)
+
+        out = []
+        for ch in ciphertext:
+            if ch in self.EN_UPPER:
+                out.append(self._shift_char(ch, self.EN_UPPER, - s_en))
+            elif ch in self.EN_LOWER:
+                out.append(self._shift_char(ch, self.EN_LOWER, - s_en))
+            elif ch in self.UA_UPPER:
+                out.append(self._shift_char(ch, self.UA_UPPER, - s_ua))
+            elif ch in self.UA_LOWER:
+                out.append(self._shift_char(ch, self.UA_LOWER, - s_ua))
+            else:
+                out.append(ch)
+        return "".join(out)
     
