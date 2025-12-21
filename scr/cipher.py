@@ -22,9 +22,8 @@ class CaesarCipher:
     
     # Валідація даних
     def validate_data(self, text: str) -> None:
-        # Код для валідації даних
-
-        return 0
+        if not isinstance(text, str):
+            raise ValueError("Дані мають бути рядком.")
     
     def _shift_char(self, char: str, alphabet: str, shift: init) -> str:
         # Код для зміщення літери
