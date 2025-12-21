@@ -25,7 +25,7 @@ class CaesarCipher:
         if not isinstance(text, str):
             raise ValueError("Дані мають бути рядком.")
     
-    def _shift_char(self, char: str, alphabet: str, shift: init) -> str:
+    def _shift_char(self, char: str, alphabet: str, shift: int) -> str:
         idx = alphabet.find(char)
         if idx == -1:
             return char
