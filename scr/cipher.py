@@ -14,9 +14,11 @@ class CaesarCipher:
 
     # Валідація ключа
     def validate_key(self) -> None:
-        # Код для валідації ключа
-        
-        return 0
+        if not isinstance(self.shift, int):
+            raise ValueError("Ключ повинен бути цілим числом.")
+        if self.shift <= 0:
+            raise ValueError("Ключ повинен бути більшим за 0.")
+    
     
     # Валідація даних
     def validate_data(self, text: str) -> None:
