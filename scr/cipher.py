@@ -26,9 +26,10 @@ class CaesarCipher:
             raise ValueError("Дані мають бути рядком.")
     
     def _shift_char(self, char: str, alphabet: str, shift: init) -> str:
-        # Код для зміщення літери
-
-        return ""
+        idx = alphabet.find(char)
+        if idx == -1:
+            return char
+        return alphabet[(idx + shift) % len(alphabet)]
     
     # Шифрування
     def encrypt(self, plaintext: str) -> str:
